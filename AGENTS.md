@@ -7,3 +7,4 @@
 - Import spreadsheets through one transactional database function after client-side preview; reject the entire import on a bad row to avoid partial history.
 - Personal earnings require the authenticated employee identity plus a hashed passcode and a short-lived server-validated unlock token; never store unlock tokens in browser storage.
 - Route all action notifications through the shared notification adapter and mount one global Sileo host so updates stay consistent across navigation.
+- Keep workflow form glass surfaces and peeking photo previews scoped to the intake/stage dialogs; preview local files with revocable object URLs so other dialogs and private photo access are unchanged.
