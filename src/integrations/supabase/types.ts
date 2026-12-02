@@ -24,6 +24,7 @@ export type Database = {
           id: string
           stage: string
         }
+        ComputedFields: never
         Insert: {
           actor_id: string
           bike_id: string
@@ -83,6 +84,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           appointment_by?: string | null
           asking_price?: number | null
@@ -200,6 +202,7 @@ export type Database = {
           stock_days: number
           zone: string
         }
+        ComputedFields: never
         Insert: {
           allocation_role: string
           amount: number
@@ -246,6 +249,7 @@ export type Database = {
           locked_until: string | null
           pin_hash: string
         }
+        ComputedFields: never
         Insert: {
           employee_id: string
           failed_attempts?: number
@@ -276,6 +280,7 @@ export type Database = {
           job_title: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           commission_eligible?: boolean
@@ -299,6 +304,7 @@ export type Database = {
           token_hash: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           employee_id: string
           expires_at: string
@@ -327,6 +333,7 @@ export type Database = {
           employee_id: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           display_name?: string
           employee_id?: string | null
@@ -353,6 +360,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -399,7 +407,7 @@ export type Database = {
         Args: { historical?: boolean; payload: Json }
         Returns: string
       }
-      is_operator: { Args: never; Returns: boolean }
+      is_operator: { Args: Record<PropertyKey, never>; Returns: boolean }
       my_portal: { Args: { token: string }; Returns: Json }
       set_my_pin: { Args: { pin: string }; Returns: undefined }
       unlock_portal: { Args: { pin: string }; Returns: Json }
