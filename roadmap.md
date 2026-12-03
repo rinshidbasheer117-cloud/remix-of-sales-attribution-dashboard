@@ -1,4 +1,9 @@
 # Bicycle operations app
+- [x] Review the four requested external skillsets and extract relevant audit guidance.
+- [ ] Audit application code, security posture, and every operations screen in both themes.
+- [ ] Redesign confirmed visual inconsistencies without changing business data or workflows.
+- [ ] Fix confirmed code-quality issues and run focused regression checks.
+- [ ] Verify the redesigned app on desktop and mobile, then commit the changes.
 - [x] Replace existing bikes and related history/commissions with the uploaded 27-bike demo set and 54 private photos.
 - [x] Move the day/night switch to the marked top-right edge of the main photo.
 - [x] Restyle intake and stage-update forms as frosted glass with a half-peeking bike photo; verify both themes.
