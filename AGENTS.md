@@ -4,6 +4,7 @@
 - Link authenticated profiles to staff through administrator-only assignment; never grant staff permissions from signup metadata or self-selected employee names.
 - Store bike photos in a private bucket and render short-lived signed URLs; do not expose financial or employee records anonymously.
 - Keep pure commission calculations independently tested against the database calculation for boundary and attribution consistency.
+- Round preview allocations in fils with the database's primary/remainder split so estimates match the immutable ledger.
 - Import spreadsheets through one transactional database function after client-side preview; reject the entire import on a bad row to avoid partial history.
 - Personal earnings require the authenticated employee identity plus a hashed passcode and a short-lived server-validated unlock token; never store unlock tokens in browser storage.
 - Route all action notifications through the shared notification adapter and mount one global Sileo host so updates stay consistent across navigation.

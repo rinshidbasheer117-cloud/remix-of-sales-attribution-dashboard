@@ -6,18 +6,20 @@ export function commissionRates(days: number) {
 export function calculateCommission(input: CommissionInput) {
   const rates = commissionRates(input.days);
   const profit = Math.max(0, input.profit);
+  const centsFor = (rate: number, divisor = 1) => Math.round((profit * 100 * rate / divisor) + Number.EPSILON * Math.max(1, profit * 100));
   const rows: { employee: string; role: string; amount: number }[] = [];
-  const split = (amount: number, person: string, assistant: string | null | undefined, role: string) => {
-    if (assistant && assistant !== person) { rows.push({ employee: person, role, amount: amount / 2 }, { employee: assistant, role: role === 'Sales' ? 'Appointment' : 'Sourcing support', amount: amount / 2 }); }
-    else rows.push({ employee: person, role, amount });
+  const split = (rate: number, person: string, assistant: string | null | undefined, role: string) => {
+    const total = centsFor(rate);
+    if (assistant && assistant !== person) { const primary = centsFor(rate, 2); rows.push({ employee: person, role, amount: primary / 100 }, { employee: assistant, role: role === 'Sales' ? 'Appointment' : 'Sourcing support', amount: (total - primary) / 100 }); }
+    else rows.push({ employee: person, role, amount: total / 100 });
   };
-  split(profit * rates.sales, input.closer, input.appointment, 'Sales');
-  split(profit * rates.procurement, input.procurer, input.sourcingAssistant, 'Procurement');
+  split(rates.sales, input.closer, input.appointment, 'Sales');
+  split(rates.procurement, input.procurer, input.sourcingAssistant, 'Procurement');
   const direct = new Set(rows.map(r => r.employee));
   const pool = [...new Set(input.eligible)].filter(id => !direct.has(id));
-  const cents = Math.round(profit * rates.pool * 100);
+  const cents = centsFor(rates.pool);
   pool.forEach((employee, i) => rows.push({ employee, role: 'Staff pool', amount: (Math.floor(cents / pool.length) + (i < cents % pool.length ? 1 : 0)) / 100 }));
-  return { rates, rows, unallocatedPool: pool.length ? 0 : profit * rates.pool };
+  return { rates, rows, unallocatedPool: pool.length ? 0 : cents / 100 };
 }
 export const aed = (value: number) => new Intl.NumberFormat('en-AE', { style: 'currency', currency: 'AED', maximumFractionDigits: 2 }).format(value);
 export const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());

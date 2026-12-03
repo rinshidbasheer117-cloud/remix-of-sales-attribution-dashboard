@@ -2,7 +2,7 @@
 - [x] Review the four requested external skillsets and extract relevant audit guidance.
 - [ ] Audit application code, security posture, and every operations screen in both themes.
 - [ ] Redesign confirmed visual inconsistencies without changing business data or workflows.
-- [ ] Fix confirmed code-quality issues and run focused regression checks.
+- [ ] Fix confirmed code-quality issues and run focused regression checks. Theme storage/session recovery, password-reset recovery and commission rounding fixed; 19 tests pass. Remaining fixes await available credits.
 - [ ] Verify the redesigned app on desktop and mobile, then commit the changes.
 - [x] Replace existing bikes and related history/commissions with the uploaded 27-bike demo set and 54 private photos.
 - [x] Move the day/night switch to the marked top-right edge of the main photo.
@@ -14,7 +14,8 @@
 - [x] Add secure accounts, staff access management, and photo storage; link verified owner account.
 - [x] Add spreadsheet import with preview and duplicate checks.
 - [x] Verify signed-in lifecycle and saved commission ledger; run commission and import tests.
-- [ ] Verify private PIN statement with an employee-selected passcode (awaiting owner's passcode setup).- [x] Restyle pipeline cards (dark glass, violet glow) + glowing pill menu
+- [ ] Verify private PIN statement with an employee-selected passcode (awaiting owner's passcode setup).
+- [x] Restyle pipeline cards (dark glass, violet glow) + glowing pill menu
 - [x] Swirling colour inside glass cards
 - [x] Liquid glass design on all buttons
 - [x] Moving gradient background on all cards, different colour per card
@@ -23,3 +24,8 @@
 - [x] Day/night switch on the top-right corner of the home cover, animated like the reference video
 - [x] Every card and section readable in both day and night
 - [x] Sold folder: pick a date range (e.g. Nov 10 – Dec 20) or quick periods
+
+## Audit continuation
+- All three independent reports received; authenticated screen verification and the dark-glass redesign remain unfinished because credits ran out.
+- Financial mutation restrictions await the owner's commission-approval choice; existing workflow permissions and records remain unchanged.
+- Confirmed database passcode validation/session-revocation and nullable account-unlinking fixes remain pending available credits.

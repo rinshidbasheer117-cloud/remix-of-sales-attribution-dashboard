@@ -2,17 +2,18 @@ import { useCallback, useEffect, useState } from "react";
 
 export function useTheme() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem("sales-by-channel-theme");
-    const initial = stored === "dark" ? "dark" : "light";
-    setTheme(initial);
+    setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
+    setReady(true);
   }, []);
 
   useEffect(() => {
+    if (!ready) return;
     document.documentElement.classList.toggle("dark", theme === "dark");
-    window.localStorage.setItem("sales-by-channel-theme", theme);
-  }, [theme]);
+    try { window.localStorage.setItem("sales-by-channel-theme", theme); } catch { /* The switch still works when storage is unavailable. */ }
+  }, [theme, ready]);
 
   const toggle = useCallback(() => setTheme((t) => (t === "dark" ? "light" : "dark")), []);
 

@@ -11,4 +11,7 @@ describe('commission policy', () => {
   it('does not pay commissions on a loss', () => { expect(calculateCommission({ ...base, profit: -100 }).rows.every(r => r.amount === 0)).toBe(true); });
   it('preserves AED 50 pool total after cent rounding', () => { expect(calculateCommission({ ...base, eligible: ['Aron', 'Khalid', 'Sulaiman'] }).rows.filter(r => r.role === 'Staff pool').reduce((n, r) => n + Math.round(r.amount * 100), 0)).toBe(5000); });
   it('counts stock age from purchase to sale date', () => { expect(stockDays('2026-09-18', '2026-10-18')).toBe(30); });
+  it('matches the ledger on an odd five-fils sales split', () => { const result = calculateCommission({ ...base, profit: 1, appointment: 'Ernest' }); expect(result.rows.find(r => r.role === 'Sales')?.amount).toBe(.03); expect(result.rows.find(r => r.role === 'Appointment')?.amount).toBe(.02); });
+  it('matches the ledger when the unsplit sales allocation contains a fractional fil', () => { const result = calculateCommission({ ...base, profit: 1.1, appointment: 'Ernest' }); expect(result.rows.find(r => r.role === 'Sales')?.amount).toBe(.03); expect(result.rows.find(r => r.role === 'Appointment')?.amount).toBe(.03); });
+  it('assigns the procurement rounding remainder to sourcing support', () => { const result = calculateCommission({ ...base, profit: 1, sourcingAssistant: 'Khalid' }); expect(result.rows.find(r => r.role === 'Procurement')?.amount).toBe(.08); expect(result.rows.find(r => r.role === 'Sourcing support')?.amount).toBe(.07); });
 });
