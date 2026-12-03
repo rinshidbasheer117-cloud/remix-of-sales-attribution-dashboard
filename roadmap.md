@@ -1,7 +1,7 @@
 # Bicycle operations app
-- [ ] Replace existing bikes and related history/commissions with the uploaded 27-bike demo set and 54 private photos.
-- [ ] Move the day/night switch to the marked top-right edge of the main photo.
-- [ ] Restyle intake and stage-update forms as frosted glass with a half-peeking bike photo; verify both themes.
+- [x] Replace existing bikes and related history/commissions with the uploaded 27-bike demo set and 54 private photos.
+- [x] Move the day/night switch to the marked top-right edge of the main photo.
+- [x] Restyle intake and stage-update forms as frosted glass with a half-peeking bike photo; verify both themes.
 - [x] Use Sileo for all bike-stage, account, import, and error notifications; verify desktop and mobile display.
 - [x] Apply confirmed eight-person roster and deal-level role mapping.
 - [x] Build inventory intake, guarded lifecycle, available bikes, and sold history with two photos.
