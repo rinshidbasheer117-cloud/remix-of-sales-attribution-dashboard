@@ -1,4 +1,6 @@
 # Bicycle operations app
+- [ ] Apply the uploaded Botblox/Nothing references to typography, cards, controls, and restrained motion without changing data or workflows.
+- [ ] Standardize repeated element sizing and check text/component clearance on mobile and desktop in both themes.
 - [x] Review the four requested external skillsets and extract relevant audit guidance.
 - [ ] Audit application code, security posture, and every operations screen in both themes.
 - [ ] Redesign confirmed visual inconsistencies without changing business data or workflows.
@@ -27,5 +29,5 @@
 
 ## Audit continuation
 - All three independent reports received; authenticated screen verification and the dark-glass redesign remain unfinished because credits ran out.
-- Financial mutation restrictions await the owner's commission-approval choice; existing workflow permissions and records remain unchanged.
+- Owner chose administrator-only financial entry; implementation remains pending separately from the presentation-only redesign.
 - Confirmed database passcode validation/session-revocation and nullable account-unlinking fixes remain pending available credits.

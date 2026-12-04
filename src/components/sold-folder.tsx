@@ -6,6 +6,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import type { Bike } from '@/hooks/use-workspace';
 import { inRange, rangeLabel } from '@/lib/date-range';
+import { Button } from '@/components/ui/button';
 
 export function SoldFolder({ bikes, renderCard }: { bikes: Bike[]; renderCard: (b: Bike, i: number) => ReactNode }) {
   const dates = useMemo(() => [...new Set(bikes.map(b => b.sold_date).filter(Boolean) as string[])].sort().reverse(), [bikes]);
@@ -25,12 +26,12 @@ export function SoldFolder({ bikes, renderCard }: { bikes: Bike[]; renderCard: (
       <div className="mg-front">
         <div><div className="mg-title">Sold bikes</div><div className="mg-caption">{bikes.length ? `${label} · ${shown.length} bike${shown.length === 1 ? '' : 's'}` : 'No sales yet'}</div></div>
         <div className="mg-controls">
-          <Popover><PopoverTrigger asChild><button type="button" className="mg-date" aria-label="Pick sold dates"><CalendarIcon className="size-4" />{range?.from ? rangeLabel(range, true) : 'All time'}</button></PopoverTrigger>
+          <Popover><PopoverTrigger asChild><Button variant="outline" type="button" className="mg-date" aria-label="Pick sold dates"><CalendarIcon className="size-4" />{range?.from ? rangeLabel(range, true) : 'All time'}</Button></PopoverTrigger>
             <PopoverContent className="w-auto p-0" align="end">
-              <div className="flex flex-wrap gap-1 border-b p-2">{presets.map(([n, r]) => <button key={n} type="button" className="rounded-full px-3 py-1 text-xs hover:bg-accent" onClick={() => setPicked(r)}>{n}</button>)}</div>
+              <div className="flex flex-wrap gap-1 border-b p-2">{presets.map(([n, r]) => <Button variant="ghost" size="sm" key={n} type="button" onClick={() => setPicked(r)}>{n}</Button>)}</div>
               <Calendar mode="range" numberOfMonths={2} selected={range} defaultMonth={range?.from} onSelect={r => setPicked(r)} modifiers={{ sold: soldDays }} modifiersClassNames={{ sold: 'font-bold underline' }} className="p-3 pointer-events-auto" />
             </PopoverContent></Popover>
-          <button type="button" className="mg-key" aria-expanded={open} aria-label={open ? 'Close folder' : 'Expand sold bikes'} onClick={() => setOpen(o => !o)}><ChevronDown className="size-5" /></button>
+          <Button variant="outline" size="icon" type="button" className="mg-key" aria-expanded={open} aria-label={open ? 'Close folder' : 'Expand sold bikes'} onClick={() => setOpen(o => !o)}><ChevronDown className="size-5" /></Button>
         </div>
       </div>
     </div>
