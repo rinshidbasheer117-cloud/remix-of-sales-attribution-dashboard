@@ -188,7 +188,7 @@ body:has([data-slot=dialog-content]) .dock{visibility:hidden;}
 /* Theme toggle shares the same placement but uses an honest mechanical switch. */
 .overview-cover-anchor>.corner-toggle{position:absolute;top:16px;right:16px;z-index:3;}
 .corner-toggle{display:inline-flex;}
-.corner-capsule{width:72px;height:44px;display:flex;align-items:center;padding:5px;border:1px solid var(--cover-muted);border-radius:999px;background:var(--cover-overlay);color:var(--cover-foreground);}
+.corner-capsule{width:72px;height:44px;display:flex;align-items:center;justify-content:flex-start;gap:0;padding:5px;border:1px solid var(--cover-muted);border-radius:999px;background:var(--cover-overlay);color:var(--cover-foreground);}
 .corner-knob{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--cover-foreground);color:var(--cover-overlay);transition:transform 200ms var(--motion-ease);}
 .corner-toggle[data-night] .corner-knob{transform:translateX(28px);}
 /* Sold folder keeps the established range picker and expansion behavior. */
