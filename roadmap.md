@@ -29,5 +29,8 @@
 
 ## Audit continuation
 - All three independent reports received. The newer uploaded reference redesign is verified on populated operations screens in both themes; remaining security audit fixes are a separate task.
-- Owner chose administrator-only financial entry; implementation remains pending separately from the presentation-only redesign.
-- Confirmed database passcode validation/session-revocation and nullable account-unlinking fixes remain pending available credits.
+- Administrator-only financial entry is now enforced in forms, server actions, and database guards as part of the selected security fixes.
+- Passcode replacement requires the current passcode; account changes revoke statement sessions; nullable account unlinking is corrected.
+
+## Selected security fixes
+- [x] Fix and verify only the fourteen selected findings: financial authorization, passcode replacement, session/photo revocation, error disclosure, and private contribution defaults. All 42 tests pass; signed-in staff/admin workflows and direct-call denials verified; basic scan clear. Other audit work is outside this selected-only request.

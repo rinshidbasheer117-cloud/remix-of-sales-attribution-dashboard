@@ -15,6 +15,20 @@
       "when": 1792397225133,
       "tag": "0001_atomic_bike_import_and_validation",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796500510915,
+      "tag": "0002_selected_security_access_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796500623759,
+      "tag": "0003_nullable_secure_account_assignment",
+      "breakpoints": true
     }
   ]
 }

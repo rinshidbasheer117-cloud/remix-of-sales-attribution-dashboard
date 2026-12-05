@@ -387,7 +387,24 @@ export type Database = {
         }
         Returns: undefined
       }
+      advance_bike_internal: {
+        Args: {
+          bike: string
+          expected_status: string
+          historical?: boolean
+          payload: Json
+        }
+        Returns: undefined
+      }
       assign_account: {
+        Args: {
+          access_role?: Database["public"]["Enums"]["app_role"]
+          account: string
+          employee?: string
+        }
+        Returns: undefined
+      }
+      assign_account_internal: {
         Args: {
           access_role: Database["public"]["Enums"]["app_role"]
           account: string
@@ -403,14 +420,25 @@ export type Database = {
         Returns: boolean
       }
       import_bikes: { Args: { rows: Json }; Returns: number }
+      import_bikes_internal: { Args: { rows: Json }; Returns: number }
       intake_bike: {
+        Args: { historical?: boolean; payload: Json }
+        Returns: string
+      }
+      intake_bike_internal: {
         Args: { historical?: boolean; payload: Json }
         Returns: string
       }
       is_operator: { Args: Record<PropertyKey, never>; Returns: boolean }
       my_portal: { Args: { token: string }; Returns: Json }
-      set_my_pin: { Args: { pin: string }; Returns: undefined }
+      my_portal_internal: { Args: { token: string }; Returns: Json }
+      set_my_pin: {
+        Args: { old_pin?: string; pin: string }
+        Returns: undefined
+      }
+      set_my_pin_internal: { Args: { pin: string }; Returns: undefined }
       unlock_portal: { Args: { pin: string }; Returns: Json }
+      unlock_portal_internal: { Args: { pin: string }; Returns: Json }
     }
     Enums: {
       app_role: "admin" | "operations" | "employee"

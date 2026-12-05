@@ -7,6 +7,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import type { Bike } from '@/hooks/use-workspace';
 import { inRange, rangeLabel } from '@/lib/date-range';
 import { Button } from '@/components/ui/button';
+import { PrivateBikePhoto } from '@/components/private-bike-photo';
 
 export function SoldFolder({ bikes, renderCard }: { bikes: Bike[]; renderCard: (b: Bike, i: number) => ReactNode }) {
   const dates = useMemo(() => [...new Set(bikes.map(b => b.sold_date).filter(Boolean) as string[])].sort().reverse(), [bikes]);
@@ -22,7 +23,7 @@ export function SoldFolder({ bikes, renderCard }: { bikes: Bike[]; renderCard: (
   return <div className="mg-wrap">
     <div className="mg-folder" data-open={open ? '' : undefined}>
       <div className="mg-back" />
-      <div className="mg-peek">{shown.slice(0, 3).map((b, i) => <span key={b.id} style={{ ['--i' as string]: i, backgroundImage: (b.listingUrl ?? b.intakeUrl) ? `url(${b.listingUrl ?? b.intakeUrl})` : undefined }} />)}</div>
+      <div className="mg-peek">{shown.slice(0, 3).map((b, i) => <span key={b.id} style={{ ['--i' as string]: i }}>{(b.listingUrl??b.intakeUrl)&&<PrivateBikePhoto path={b.listingUrl??b.intakeUrl??''} alt={`${b.brand} ${b.model}`} className="h-full w-full object-cover"/>}</span>)}</div>
       <div className="mg-front">
         <div><div className="mg-title">Sold bikes</div><div className="mg-caption">{bikes.length ? `${label} · ${shown.length} bike${shown.length === 1 ? '' : 's'}` : 'No sales yet'}</div></div>
         <div className="mg-controls">
