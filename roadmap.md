@@ -1,11 +1,11 @@
 # Bicycle operations app
-- [ ] Apply the uploaded Botblox/Nothing references to typography, cards, controls, and restrained motion without changing data or workflows.
-- [ ] Standardize repeated element sizing and check text/component clearance on mobile and desktop in both themes.
+- [x] Apply the uploaded Botblox/Nothing references to typography, cards, controls, and restrained motion without changing data or workflows.
+- [x] Standardize repeated element sizing and check text/component clearance on mobile and desktop in both themes. Verified all nine pages plus the 27 populated workshop cards, team roster, intake and listing forms with a temporary operations account; no browser errors or horizontal overflow.
 - [x] Review the four requested external skillsets and extract relevant audit guidance.
 - [ ] Audit application code, security posture, and every operations screen in both themes.
-- [ ] Redesign confirmed visual inconsistencies without changing business data or workflows.
+- [x] Redesign confirmed visual inconsistencies without changing business data or workflows.
 - [ ] Fix confirmed code-quality issues and run focused regression checks. Theme storage/session recovery, password-reset recovery and commission rounding fixed; 19 tests pass. Remaining fixes await available credits.
-- [ ] Verify the redesigned app on desktop and mobile, then commit the changes.
+- [x] Verify the redesigned app on desktop and mobile, then commit the changes.
 - [x] Replace existing bikes and related history/commissions with the uploaded 27-bike demo set and 54 private photos.
 - [x] Move the day/night switch to the marked top-right edge of the main photo.
 - [x] Restyle intake and stage-update forms as frosted glass with a half-peeking bike photo; verify both themes.
@@ -28,6 +28,6 @@
 - [x] Sold folder: pick a date range (e.g. Nov 10 – Dec 20) or quick periods
 
 ## Audit continuation
-- All three independent reports received; authenticated screen verification and the dark-glass redesign remain unfinished because credits ran out.
+- All three independent reports received. The newer uploaded reference redesign is verified on populated operations screens in both themes; remaining security audit fixes are a separate task.
 - Owner chose administrator-only financial entry; implementation remains pending separately from the presentation-only redesign.
 - Confirmed database passcode validation/session-revocation and nullable account-unlinking fixes remain pending available credits.
