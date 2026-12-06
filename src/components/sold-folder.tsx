@@ -8,8 +8,10 @@ import type { Bike } from '@/hooks/use-workspace';
 import { inRange, rangeLabel } from '@/lib/date-range';
 import { Button } from '@/components/ui/button';
 import { PrivateBikePhoto } from '@/components/private-bike-photo';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 export function SoldFolder({ bikes, renderCard }: { bikes: Bike[]; renderCard: (b: Bike, i: number) => ReactNode }) {
+  const mobile = useIsMobile();
   const dates = useMemo(() => [...new Set(bikes.map(b => b.sold_date).filter(Boolean) as string[])].sort().reverse(), [bikes]);
   const [picked, setPicked] = useState<DateRange | undefined | null>(null);
   const latest = dates[0] ? parseISO(dates[0]) : undefined;
@@ -30,7 +32,7 @@ export function SoldFolder({ bikes, renderCard }: { bikes: Bike[]; renderCard: (
           <Popover><PopoverTrigger asChild><Button variant="outline" type="button" className="mg-date" aria-label="Pick sold dates"><CalendarIcon className="size-4" />{range?.from ? rangeLabel(range, true) : 'All time'}</Button></PopoverTrigger>
             <PopoverContent className="w-auto p-0" align="end">
               <div className="flex flex-wrap gap-1 border-b p-2">{presets.map(([n, r]) => <Button variant="ghost" size="sm" key={n} type="button" onClick={() => setPicked(r)}>{n}</Button>)}</div>
-              <Calendar mode="range" numberOfMonths={2} selected={range} defaultMonth={range?.from} onSelect={r => setPicked(r)} modifiers={{ sold: soldDays }} modifiersClassNames={{ sold: 'font-bold underline' }} className="p-3 pointer-events-auto" />
+              <Calendar mode="range" numberOfMonths={mobile ? 1 : 2} selected={range} defaultMonth={range?.from} onSelect={r => setPicked(r)} modifiers={{ sold: soldDays }} modifiersClassNames={{ sold: 'font-bold underline' }} className="p-3 pointer-events-auto" />
             </PopoverContent></Popover>
           <Button variant="outline" size="icon" type="button" className="mg-key" aria-expanded={open} aria-label={open ? 'Close folder' : 'Expand sold bikes'} onClick={() => setOpen(o => !o)}><ChevronDown className="size-5" /></Button>
         </div>

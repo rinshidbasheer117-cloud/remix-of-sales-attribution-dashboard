@@ -15,3 +15,5 @@
 - Verify the current passcode before replacement and bind every portal read to the current employee profile; serialize profile changes and revoke sessions during reassignment.
 - Keep employee-specific contribution defaults in server-only modules and return them only to authorized operators.
 - Map database failures through an approved message allowlist so malformed records never disclose internal details.
+- Render private photos through one stable placeholder frame so loading and failed access never shift card or dialog layouts.
+- Resolve dependency advisories through supported package ranges, not overrides, so framework compatibility stays enforceable.

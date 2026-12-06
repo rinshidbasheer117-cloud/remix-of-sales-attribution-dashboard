@@ -22,6 +22,9 @@ describe('safe error responses', () => {
   it('does not reflect unknown raised errors', () => {
     expect(safeBikeError({ code: 'P0001', message: 'Private database data' }, 'Could not save')).toBe('Could not save');
   });
+  it('hides unknown passcode failure details', () => {
+    expect(safeBikeError({code:'P0001',message:'employee_pins private account record'}, 'Could not unlock')).toBe('Could not unlock');
+  });
   it('preserves approved recovery messages', () => {
     expect(safeBikeError({ code: 'P0001', message: 'Current passcode required' }, 'Could not save')).toBe('Current passcode required');
     expect(safeBikeError({ code: '23505' }, 'Could not save', 'Duplicate SKU')).toBe('Duplicate SKU');

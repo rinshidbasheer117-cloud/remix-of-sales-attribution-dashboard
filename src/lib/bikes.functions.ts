@@ -36,8 +36,8 @@ export const setPin = createServerFn({ method: 'POST' }).middleware([requireSupa
   const result = await context.supabase.rpc('set_my_pin', { pin: data.pin, ...(data.old_pin ? { old_pin: data.old_pin } : {}) }); if (result.error) throw new Error(safeBikeError(result.error, 'Could not change passcode. Please try again.')); return { ok: true };
 });
 export const unlockPortal = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).inputValidator(z.object({ pin: z.string().regex(/^\d{6}$/) })).handler(async ({ data, context }) => {
-  const result = await context.supabase.rpc('unlock_portal', data); if (result.error) throw new Error(result.error.message);
-  const value = result.data as { token?: string; error?: string }; if (!value.token) throw new Error(value.error ?? 'Could not unlock'); return { token: value.token };
+  const result = await context.supabase.rpc('unlock_portal', data); if (result.error) throw new Error(safeBikeError(result.error, 'Could not unlock your statement. Please try again.'));
+  const value = result.data as { token?: string; error?: string }; if (!value.token) throw new Error(safeBikeError({code:'P0001',message:value.error??''}, 'Could not unlock your statement. Check your passcode and try again.')); return { token: value.token };
 });
 export type PortalCommission = { id: string; bike_id: string; allocation_role: string; amount: number; stock_days: number; zone: string; sku: string; brand: string; model: string; sold_date: string; sale_price: number; photo: string | null; photoUrl?: string | null };
 export type PortalBike = { id: string; sku: string; brand: string; model: string; status: string; photo: string | null; photoUrl?: string | null; sold_date: string | null; service_date: string | null };

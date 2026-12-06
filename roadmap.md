@@ -1,4 +1,6 @@
 # Bicycle operations app
+- [ ] Refine the shared interface using Hairline, Hallmark, and the design-tool references; verify populated screens in both themes.
+- [ ] Run basic, dependency, and deep security audits; address confirmed dependency risks and report remaining findings.
 - [x] Apply the uploaded Botblox/Nothing references to typography, cards, controls, and restrained motion without changing data or workflows.
 - [x] Standardize repeated element sizing and check text/component clearance on mobile and desktop in both themes. Verified all nine pages plus the 27 populated workshop cards, team roster, intake and listing forms with a temporary operations account; no browser errors or horizontal overflow.
 - [x] Review the four requested external skillsets and extract relevant audit guidance.
