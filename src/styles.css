@@ -18,6 +18,7 @@
  --radius-sm:4px; --radius-md:6px; --radius-lg:8px; --radius-xl:8px;
 }
 :root {
+ color-scheme:light;
  --app-font-body:"Space Grotesk",system-ui,sans-serif;
  --app-font-display:"Space Grotesk",system-ui,sans-serif;
  --app-font-numeric:"Space Mono",monospace;
@@ -40,6 +41,7 @@
  --stage-surface:color-mix(in oklch,var(--stage) 7%,var(--background));
 }
 .dark {
+ color-scheme:dark;
  --background:oklch(0 0 0); --foreground:oklch(.93 0 0); --card:oklch(.18 0 0);
  --muted:oklch(.22 0 0); --muted-foreground:oklch(.7 0 0);
  --primary:oklch(1 0 0); --primary-foreground:oklch(.08 0 0);

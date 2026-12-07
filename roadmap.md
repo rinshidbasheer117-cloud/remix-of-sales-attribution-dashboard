@@ -1,12 +1,12 @@
 # Bicycle operations app
-- [ ] Refine the shared interface using Hairline, Hallmark, and the design-tool references; verify populated screens in both themes.
-- [ ] Run basic, dependency, and deep security audits; address confirmed dependency risks and report remaining findings.
+- [x] Refine the shared interface using Hairline, Hallmark, and the design-tool references; verified nine pages at 390, 880, and 1440px in both themes, with populated bike searches, stage filters, service dialogs, and sold-date filtering.
+- [x] Run basic, dependency, and deep security audits; basic and deep scans found no issues, and supported dependency updates removed all reported production advisories. No findings ignored.
 - [x] Apply the uploaded Botblox/Nothing references to typography, cards, controls, and restrained motion without changing data or workflows.
 - [x] Standardize repeated element sizing and check text/component clearance on mobile and desktop in both themes. Verified all nine pages plus the 27 populated workshop cards, team roster, intake and listing forms with a temporary operations account; no browser errors or horizontal overflow.
 - [x] Review the four requested external skillsets and extract relevant audit guidance.
-- [ ] Audit application code, security posture, and every operations screen in both themes.
+- [x] Audit application code, security posture, and every operations screen in both themes; unlocked personal statements remain separately awaiting the owner's passcode setup.
 - [x] Redesign confirmed visual inconsistencies without changing business data or workflows.
-- [ ] Fix confirmed code-quality issues and run focused regression checks. Theme storage/session recovery, password-reset recovery and commission rounding fixed; 19 tests pass. Remaining fixes await available credits.
+- [x] Fix confirmed code-quality issues and run focused regression checks. Shared photo placeholders, safe passcode errors, mobile calendar sizing, and supported dependency updates verified; all 43 tests pass.
 - [x] Verify the redesigned app on desktop and mobile, then commit the changes.
 - [x] Replace existing bikes and related history/commissions with the uploaded 27-bike demo set and 54 private photos.
 - [x] Move the day/night switch to the marked top-right edge of the main photo.
